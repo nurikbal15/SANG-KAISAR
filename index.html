@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAISAR YONGYONG PREDICTION</title>
+    <meta name="description"
+        content="KAISAR YONGYONG PREDICTION — stock, gear, weather, and rare pet prediction deck with an imperial dynasty and Majapahit-inspired style.">
+    <meta name="theme-color" content="#6b0f1a">
+
+    <!-- Modern Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icon -->
+    <link rel="icon" type="image/png" href="logo_logo.png">
+    <link rel="shortcut icon" href="logo_logo.png.png">
+</head>
+
+<body>
+    <!-- Day/Night Sky Background Container -->
+    <div class="sky" data-sky="" aria-hidden="true">
+        <div class="sky__grad" data-sky-grad=""></div>
+        <div class="sky__stars" data-sky-stars=""></div>
+        <div class="sky__clouds" data-sky-clouds="">
+            <span class="cloud cloud--a"></span>
+            <span class="cloud cloud--b"></span>
+            <span class="cloud cloud--c"></span>
+        </div>
+        <div class="sky__celestial">
+            <div class="sky__sun" data-sky-sun=""></div>
+            <div class="sky__moon" data-sky-moon=""></div>
+        </div>
+        <div class="sky__glow" data-sky-glow=""></div>
+    </div>
+
+
+    <!-- Main Container -->
+    <main class="app-container">
+
+        <section class="hero-section">
+            <h1 class="hero-title logo-header">
+                <span class="dynasty-crown" aria-hidden="true">👑</span>
+                <span class="highlight">KAISAR YONGYONG PREDICTION</span>
+            </h1>
+            <p class="hero-subtitle">Imperial Dynasty &amp; Majapahit Prediction Deck</p>
+        </section>
+
+        <!-- Command Console (Tab Control & Global Status) -->
+        <section class="console-widget">
+            <div class="console-tabs">
+                <button class="tab-btn active" id="tabSeeds" data-tab="seeds">Seed Shop</button>
+                <button class="tab-btn" id="tabGears" data-tab="gears">Gear Shop</button>
+                <button class="tab-btn" id="tabWeather" data-tab="weather">Weather</button>
+            </div>
+
+
+
+            <!-- Global Status Bar -->
+            <div class="status-panel" id="shopHead">
+                <div class="status-info">
+                    <div class="status-icon-wrapper">
+                        <!-- Seed Icon -->
+                        <svg id="leafIcon" class="icon-svg" width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 19c0-7 5-13 14-14 0 9-6 14-14 14z" fill="var(--active-color, #10b981)"
+                                stroke="var(--border-color, rgba(16, 185, 129, 0.4))" stroke-width="1.6" />
+                            <path d="M6 18C9 14 13 11 17 9" stroke="var(--border-color, rgba(16, 185, 129, 0.4))"
+                                stroke-width="1.4" stroke-linecap="round" />
+                        </svg>
+                        <!-- Gear / Weather Image Icon -->
+                        <img id="gearIcon" class="icon-img" width="32" height="32" style="display:none;" alt="Icon">
+                    </div>
+                    <div class="status-details">
+                        <h2 class="status-title" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span id="shopTitle">Seed Shop</span>
+                            <!-- Phase Badge for Weather -->
+                            <div id="weatherPhaseBadge" class="phase-chip" style="display:none;">
+                                <span class="phase-icon" id="phaseIcon"></span>
+                                <span class="phase-text" id="phaseText">Day &bull; Sunset in 0:00</span>
+                            </div>
+                        </h2>
+                        <p class="status-subtitle-text">
+                            <span class="pulse-indicator"></span>
+                            <span id="headLabel">Restock in</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Massive Live Timer -->
+                <div class="countdown-display">
+                    <span id="globalCountdown" class="countdown-value">--:--</span>
+                </div>
+            </div>
+            <!-- Console Footer Controls (Only shown for Seeds & Gears) -->
+            <div id="consoleFooterControls" class="console-footer-controls hidden">
+                <!-- Seed Restock Trigger Chip (Only shown on Seeds tab) -->
+                <button class="srk hidden" id="restockTriggerBtn" type="button" aria-haspopup="dialog"
+                    aria-label="Open seed restock tracker">
+                    <span class="srk__icon" aria-hidden="true">🌱</span>
+                    <span class="srk__text">
+                        <span class="srk__label">Seed Restock History</span>
+                        <span class="srk__sep" aria-hidden="true">•</span>
+                        <span class="srk__time" id="restockTriggerTime">0:00</span>
+                    </span>
+                    <span class="srk__chev" aria-hidden="true">›</span>
+                </button>
+
+                <!-- Sorting Controls -->
+                <div id="sortControlsContainer" class="sort-controls-container hidden">
+                    <label for="sortSelect" class="sort-label">Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Default</option>
+                        <option value="instock">In-Stock First</option>
+                        <option value="rarity-asc">Rarity (Low to High)</option>
+                        <option value="rarity-desc">Rarity (High to Low)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Predictor Outputs -->
+        <section class="grid-section">
+            <div id="rows" class="cards-grid"></div>
+
+            <!-- Empty State -->
+            <div id="empty" class="empty-state hidden">
+                <div class="empty-icon">📂</div>
+                <h3 class="empty-title">Console Inactive</h3>
+                <p class="empty-text">No live data matches this criteria. Please refresh the predictor.</p>
+        </section>
+
+
+
+        <!-- Rarest Pets Container -->
+        <section id="petsContainer" class="prp hidden">
+            <div class="prp__head">
+                <span class="prp__paw" aria-hidden="true">🐾</span>
+                <h2 class="prp__title">Rarest Pets</h2>
+                <p class="prp__sub">The rarest pets that exist right now — including <b>Rainbow</b>, <b>Big</b> and
+                    <b>Mega</b> — ranked out of ~50M gardeners.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="prp__filters" id="petsFilters">
+                <button class="prp__chip is-on" data-filter="all">All</button>
+                <button class="prp__chip" data-filter="normal">Normal</button>
+                <button class="prp__chip" data-filter="rainbow">🌈 Rainbow</button>
+                <button class="prp__chip" data-filter="big">Big</button>
+                <button class="prp__chip" data-filter="mega">Mega</button>
+            </div>
+
+            <!-- Card List Wrapper -->
+            <div class="prp__card">
+                <ol class="prp__list" id="petsList"></ol>
+                <div class="prp__empty hidden" id="petsEmpty">No pets match that filter.</div>
+            </div>
+
+            <!-- Footnote -->
+            <p class="prp__foot">“1 in N” = out of ~50M gardeners, roughly how many you'd sift through to find one.
+                Figures are rounded and refresh as live data comes in.</p>
+        </section>
+
+        <!-- Weather Schedule Warning / Server Note -->
+        <section id="weatherNote" class="weather-note hidden">
+            <div class="note-badge">Server Synchronized</div>
+            <p class="note-desc">Predictions assume standard cycle schedules. Random server events (such as Lightning,
+                Rain, Snowfall, etc.) are force-triggered by host servers and cannot be forecast in advance.</p>
+        </section>
+    </main>
+
+    <!-- Minimalist Glass Footer -->
+    <footer class="app-footer">
+        <p>KAISAR YONGYONG PREDICTION</p>
+    </footer>
+
+    <!-- Seed Restock Modal -->
+    <div class="srm hidden" id="restockModal">
+        <div class="srm__backdrop" id="restockModalCloseBackdrop"></div>
+        <div class="srm__panel" role="dialog" aria-modal="true" aria-label="Seed restock tracker">
+            <button class="srm__close" id="restockModalCloseBtn" type="button" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+            </button>
+            <header class="srm__head">
+                <h2 class="srm__title">
+                    <span class="srm__sprout" aria-hidden="true">🌱</span> Seed Restock History
+                </h2>
+                <p class="srm__sub">
+                    Next restock in <strong id="restockNextCountdown">0:00</strong> <span class="srm__sub-dim">• time
+                        since each rare seed last appeared</span>
+                </p>
+            </header>
+            <ul class="srm__list" id="restockList"></ul>
+            <p class="srm__foot">Predicted from the in-game restock cycle. Updates every 5 minutes.</p>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="srm hidden" id="infoModal">
+        <div class="srm__backdrop" id="infoModalCloseBackdrop"></div>
+        <div class="srm__panel" role="dialog" aria-modal="true" aria-label="Information">
+            <button class="srm__close" id="infoModalCloseBtn" type="button" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+            </button>
+            <header class="srm__head">
+                <h2 class="srm__title">
+                    <span class="srm__sprout" aria-hidden="true">ℹ️</span> System Information
+                </h2>
+                <p class="srm__sub">
+                    Important details about predictability & logic rules
+                </p>
+            </header>
+            <ul class="srm__list info-modal-list">
+                <li class="info-modal-item">
+                    <span class="info-modal-bullet">•</span>
+                    <span class="info-modal-text">Weather forecasts may vary by server and are approximately
+                        <strong>85%</strong> accurate.</span>
+                </li>
+                <li class="info-modal-item">
+                    <span class="info-modal-bullet">•</span>
+                    <span class="info-modal-text">Gear predictions may be inaccurate, especially for the <strong>Super
+                            Watering Can</strong>.</span>
+                </li>
+                <li class="info-modal-item">
+                    <span class="info-modal-bullet">•</span>
+                    <span class="info-modal-text">Predictions may break during updates or when some servers are running
+                        a newer version than others without a full restart.</span>
+                </li>
+                <li class="info-modal-item">
+                    <span class="info-modal-bullet">•</span>
+                    <span class="info-modal-text">If all stock predictions show no restock or weather data is missing,
+                        the predictor may need to be updated to the latest data. You can request a predictor update by
+                        visiting <a href="https://github.com/jcgaming-official/GAG-2-Predictor" target="_blank"
+                            rel="noopener noreferrer"
+                            style="color: var(--active-color, #10b981); text-decoration: underline;">GitHub</a>.</span>
+                </li>
+            </ul>
+            <p class="srm__foot">Accuracy based on typical server behavior.</p>
+        </div>
+    </div>
+
+    <!-- Decoupled Predictor Script -->
+    <script src="script.js"></script>
+    <script src="pets.js"></script>
+    <script src="sort.js"></script>
+    <script src="restock.js"></script>
+    <script src="sky-sync.js"></script>
+</body>
+
+</html>
